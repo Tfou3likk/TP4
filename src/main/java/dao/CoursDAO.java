@@ -13,20 +13,20 @@ import data.Cours;
 
 public class CoursDAO {
 
-	Connection cn;
+	private Connection cn;
 
-	public CoursDAO(String url, String user, String password) throws ClassNotFoundException {
+	public CoursDAO(String url, String user, String password) {
 		try {
 			Class.forName("com.mysql.cj.jdbc.Driver");
 			cn = DriverManager.getConnection(url, user, password);
 
-		} catch (SQLException e) {
+		} catch (Exception e) {
 			e.printStackTrace();
 		}
 
 	}
 
-	public Cours findById(int id) {
+	public  Cours findById(int id) {
 		Cours cour = new Cours();
 		
 		try {
@@ -34,7 +34,7 @@ public class CoursDAO {
 			PreparedStatement pst = cn.prepareStatement(requete);
 			pst.setInt(1, id);
 			ResultSet rs = pst.executeQuery();
-			cour.setIdCours(rs.getInt("id"));
+			cour.setIdCours(rs.getInt("cours_id"));
 			cour.setIntitule(rs.getString("intitule"));
 			cour.setDuree(rs.getInt("duree"));
 			cour.setCoef(rs.getInt("coef"));
