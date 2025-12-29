@@ -12,7 +12,7 @@
 		<h1>Gestion des formations</h1>
 	
 	
-		<a href="FormulaireCours.jsp">Ajouter un Cours</a>
+		<a href="ServletController?parametre=Ajout">Ajouter un Cours</a>
 		<a href="ListeCours.jsp">Liste des Cours</a>
 		
 		<h3>Liste Des Cours</h3>
@@ -34,7 +34,7 @@
 				 	<td><c:out value ="${cour.intitule}"></c:out></td>
 					<td><c:out value="${cour.coef}"></c:out></td>
 					<td><c:out value="${cour.duree}"></c:out></td>
-					<td> <a href="FormulaireCours.jsp">Modifier</a> <a href="">Supprimer</a> </td>
+					<td> <a href="ServletController?parametre=Modification&id=${cour.idCours}">Modifier</a> <a href="ServletSupprimer?id=${cour.idCours}">Supprimer</a> </td>
 				</tr>
 			</c:forEach>
 			

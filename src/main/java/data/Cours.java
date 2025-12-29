@@ -18,6 +18,8 @@ public class Cours {
 		this.coef = coef;
 		this.duree = duree;
 	}
+	
+	
 	public int getIdCours() {
 		return idCours;
 	}

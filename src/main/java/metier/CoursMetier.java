@@ -7,30 +7,32 @@ import data.Cours;
 
 public class CoursMetier {
 	
+	CoursDAO coursDAO;
+	
 	public Cours rechercher(int id) {
 		
-		return CoursDAO.findById(id);
+		return coursDAO.findById(id);
 		
 	}
 	
 	public List<Cours> lister(){
 		
-		return CoursDAO.findAll();
+		return coursDAO.findAll();
 	}
 	
 	public boolean ajouter(Cours c) {
 		
-		return CoursDAO.insert(c);
+		return coursDAO.insert(c);
 	}
 	
 	public boolean modifier(Cours c) {
 		
-		return CoursDAO.update(c);
+		return coursDAO.update(c);
 	}
 	
 	public boolean supprimer(Cours c) {
 		
-		return CoursDAO.delete(c);
+		return coursDAO.delete(c);
 	}
 
 }

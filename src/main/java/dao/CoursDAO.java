@@ -26,6 +26,10 @@ public class CoursDAO {
 
 	}
 
+	public CoursDAO() {
+		// TODO Auto-generated constructor stub
+	}
+
 	public  Cours findById(int id) {
 		Cours cour = new Cours();
 		
@@ -34,10 +38,12 @@ public class CoursDAO {
 			PreparedStatement pst = cn.prepareStatement(requete);
 			pst.setInt(1, id);
 			ResultSet rs = pst.executeQuery();
+			rs.next();
 			cour.setIdCours(rs.getInt("cours_id"));
 			cour.setIntitule(rs.getString("intitule"));
 			cour.setDuree(rs.getInt("duree"));
 			cour.setCoef(rs.getInt("coef"));
+			
 			
 		}catch(SQLException e) {
 			e.printStackTrace();
@@ -70,12 +76,11 @@ public class CoursDAO {
 		int insert = 0;
 		
 		try {
-			String requete = "INSERT INTO cours(cours_id, intitule, coef, duree) VALUES (?, ?, ?, ?)";
+			String requete = "INSERT INTO cours(intitule, coef, duree) VALUES (?, ?, ?)";
 			PreparedStatement pst = cn.prepareStatement(requete);
-			pst.setInt(1, c.getIdCours());
-			pst.setString(2, c.getIntitule());
-			pst.setInt(3, c.getCoef());
-			pst.setInt(4, c.getDuree());
+			pst.setString(1, c.getIntitule());
+			pst.setInt(2, c.getCoef());
+			pst.setInt(3, c.getDuree());
 			insert = pst.executeUpdate();
 			
 			
@@ -97,10 +102,12 @@ public class CoursDAO {
 		try {
 			String requete = "UPDATE cours SET intitule = ?, coef = ?, duree = ? WHERE cours_id = ?";
 			PreparedStatement pst = cn.prepareStatement(requete);
-			pst.setInt(1, c.getIdCours());
-			pst.setString(2, c.getIntitule());
-			pst.setInt(3, c.getCoef());
-			pst.setInt(4, c.getDuree());
+			pst.setString(1, c.getIntitule());
+			pst.setInt(2, c.getCoef());
+			pst.setInt(3, c.getDuree());
+			pst.setInt(4, c.getIdCours());
+			
+			
 			update = pst.executeUpdate();
 			
 			

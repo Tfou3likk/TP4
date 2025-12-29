@@ -43,6 +43,24 @@ public class ServletController extends HttpServlet {
 		
 		List<Cours> cours = coursdao.findAll();
 		
+		
+		
+		String parametre = request.getParameter("parametre");
+		session.setAttribute("parametre", parametre);
+		
+		if( request.getParameter("parametre") !=null && (request.getParameter("parametre").equals("Ajout") || request.getParameter("parametre").equals("Modification"))) {
+			if(parametre.equals("Modification")) {
+				int id = Integer.parseInt(request.getParameter("id"));
+				Cours coursEnCours = coursdao.findById(id);
+				session.setAttribute("id", id);
+				session.setAttribute("coursEnCours", coursEnCours);
+			}
+			
+			response.sendRedirect(request.getContextPath()+"/FormulaireCours.jsp");
+			//request.getRequestDispatcher("/FormulaireCours.jsp").forward(request, response);
+			return;
+		}
+		
 		session.setAttribute("cours", cours);
 		response.sendRedirect(request.getContextPath()+"/ListeCours.jsp");
 		
